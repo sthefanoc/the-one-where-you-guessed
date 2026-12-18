@@ -1,0 +1,11 @@
+{
+  "name": "the-one-where-you-guessed",
+  "compatibility_date": "2026-12-16",
+  "build": {
+    "command": "pnpm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
