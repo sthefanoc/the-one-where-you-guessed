@@ -11,6 +11,11 @@ type Slot = [
 ]
 export type Schedule = { id: string; speakers: string[]; counts: number[]; candidates: Slot[] }
 export type Catalog = ReturnType<typeof catalog>
+export function episodeInfo(season: number, episode: number) {
+  const [title, airdate, url] = guide[(season + '-' + episode) as keyof typeof guide]
+  return { title, airdate, url }
+}
+
 export function catalog(data: Schedule) {
   const seasons = new Map(
     data.counts.map((count, i) => [i + 1, new Set(Array.from({ length: count }, (_, j) => j + 1))]),
@@ -23,9 +28,8 @@ export function catalog(data: Schedule) {
       const day = (Date.parse(date) - Date.parse(FIRST_DATE)) / 86400000
       const n = data.candidates.length
       const [season, episode, index, start, length, person] = data.candidates[((day % n) + n) % n]
-      const [title, airdate, url] = guide[(season + '-' + episode) as keyof typeof guide]
       return {
-        scene: { season, episode, title, airdate, url },
+        scene: { season, episode, ...episodeInfo(season, episode) },
         index,
         start,
         length,
