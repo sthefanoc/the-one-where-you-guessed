@@ -179,13 +179,13 @@ describe('<App />', () => {
   });
 
   it("renders today's four options with exact labels", () => {
-    render(<App />);
+    render(<App initialMode="trivia" />);
     puzzle.options.forEach((_, i) => expect(guessButton(i).disabled).toBe(false));
     puzzle.episode.options.forEach((_, i) => expect(bonusButton(i)).toBeNull());
   });
 
   it('reveals clues progressively and disables guessed buttons', () => {
-    render(<App />);
+    render(<App initialMode="trivia" />);
     expect(screen.getByText(puzzle.episode.clues[0])).toBeTruthy();
     expect(screen.queryByText(puzzle.episode.clues[1])).toBeNull();
     fireEvent.click(guessButton(wrong[0]));
@@ -196,7 +196,7 @@ describe('<App />', () => {
   });
 
   it('shows the bonus after a correct guess and completes it', () => {
-    render(<App />);
+    render(<App initialMode="trivia" />);
     fireEvent.click(guessButton(puzzle.correctIndex));
     puzzle.episode.options.forEach((_, i) => expect(bonusButton(i)).not.toBeNull());
     fireEvent.click(bonusButton(puzzle.episode.answer)!);
@@ -205,21 +205,21 @@ describe('<App />', () => {
   });
 
   it('shows the bonus after three wrong guesses', () => {
-    render(<App />);
+    render(<App initialMode="trivia" />);
     wrong.forEach((i) => fireEvent.click(guessButton(i)));
     puzzle.episode.options.forEach((_, i) => expect(bonusButton(i)).not.toBeNull());
   });
 
   it('restores progress after a reload', () => {
-    const first = render(<App />);
+    const first = render(<App initialMode="trivia" />);
     fireEvent.click(guessButton(wrong[0]));
     first.unmount();
-    render(<App />);
+    render(<App initialMode="trivia" />);
     expect(guessButton(wrong[0]).disabled).toBe(true);
     expect(screen.getByText(puzzle.episode.clues[1])).toBeTruthy();
     fireEvent.click(guessButton(puzzle.correctIndex));
     cleanup();
-    render(<App />);
+    render(<App initialMode="trivia" />);
     puzzle.episode.options.forEach((_, i) => expect(bonusButton(i)).not.toBeNull());
   });
 });

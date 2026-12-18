@@ -32,11 +32,11 @@ pnpm build      # production build
 - `src/data/episodes.json` – puzzle data.
 - `src/__tests__/game.test.tsx` – schedule, data, logic and UI tests.
 
-## Scheduling
+## Trivia scheduling
 
 Days are keyed by the player's local date (`YYYY-MM-DD`). Episodes follow a fixed shuffled order that repeats every 21 days, so no episode appears twice within any 21-day window. Decoy titles and option order are seeded by the date, so a repeated episode gets fresh decoys.
 
-## Data conventions
+## Trivia data conventions
 
 Each entry in `src/data/episodes.json`:
 

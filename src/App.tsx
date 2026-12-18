@@ -1,3 +1,4 @@
+import { Quotes } from './Quotes'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import episodesData from './data/episodes.json'
 import {
@@ -272,7 +273,8 @@ function Game({ puzzle, today }: { puzzle: Puzzle; today: string }) {
   )
 }
 
-export default function App() {
+export default function App({initialMode = 'quotes'}: {initialMode?: 'quotes' | 'trivia'}) {
+  const [mode,setMode] = useState(initialMode)
   const { today, dateKey, select } = useArchive()
   const puzzle = useMemo(() => selectPuzzle(episodes, dateKey), [dateKey])
 
@@ -281,18 +283,22 @@ export default function App() {
       <header className="masthead">
         <CoffeeCup />
         <div className="masthead__text">
-          <p className="masthead__eyebrow">Friends · Daily episode quiz</p>
+          <p className="masthead__eyebrow">{mode==='quotes'?'Daily quote challenge':'Friends · Daily episode quiz'}</p>
           <h1 className="masthead__title">The One Where You Guessed</h1>
           <p className="masthead__date">
             <time dateTime={dateKey}>{formatDate(dateKey)}</time>
           </p>
         </div>
       </header>
+      <nav className="modes" aria-label="Game mode">
+        <button aria-pressed={mode==='quotes'} onClick={()=>setMode('quotes')}>Quote challenge</button>
+        <button aria-pressed={mode==='trivia'} onClick={()=>setMode('trivia')}>Friends trivia</button>
+      </nav>
       <ArchiveNav dateKey={dateKey} today={today} select={select} />
-      <main className="board">
+      {mode==='quotes'?<Quotes date={dateKey} today={today}/>:<main className="board">
         <Rules />
         <Game today={today} key={dateKey} puzzle={puzzle} />
-      </main>
+      </main>}
       <footer className="footer">
         <p>Unofficial fan quiz · A new puzzle is brewed at local midnight.</p>
       </footer>
