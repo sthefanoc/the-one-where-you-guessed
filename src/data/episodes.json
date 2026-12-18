@@ -1,0 +1,359 @@
+[
+  {
+    "title": "The One with the Blackout",
+    "season": 1,
+    "episode": 7,
+    "clues": [
+      "A citywide power outage strikes Manhattan",
+      "Chewing gum becomes a very awkward icebreaker",
+      "A stray cat climbs onto a shoulder on the balcony"
+    ],
+    "question": "Where is one friend trapped during the outage?",
+    "options": [
+      "A subway car",
+      "An ATM vestibule",
+      "An elevator"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One Where Nana Dies Twice",
+    "season": 1,
+    "episode": 8,
+    "clues": [
+      "A hospital calls with bad news",
+      "The news turns out to be premature",
+      "A family gathers for a funeral"
+    ],
+    "question": "What happens to one friend at the cemetery?",
+    "options": [
+      "Falls into the grave",
+      "Loses a wallet",
+      "Gets locked inside a mausoleum"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One Where Ross Finds Out",
+    "season": 2,
+    "episode": 7,
+    "clues": [
+      "A gym-style personal training arrangement begins",
+      "A couple plans to adopt a cat",
+      "A late-night kiss takes place at the coffee shop"
+    ],
+    "question": "How is a hidden crush revealed?",
+    "options": [
+      "A diary entry",
+      "A drunken voicemail",
+      "A greeting card"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One with the Prom Video",
+    "season": 2,
+    "episode": 14,
+    "clues": [
+      "An old videotape is dug out",
+      "Retro hairstyles and a formal dress appear on screen",
+      "A tuxedo-clad stand-in shows up for a dance"
+    ],
+    "question": "What piece of jewelry is given as a token of friendship?",
+    "options": [
+      "A watch",
+      "A signet ring",
+      "A gold bracelet"
+    ],
+    "answer": 2
+  },
+  {
+    "title": "The One Where No One's Ready",
+    "season": 3,
+    "episode": 2,
+    "clues": [
+      "The clock is ticking on a formal evening",
+      "A fight breaks out over an armchair",
+      "A spoonful of hummus ends up on a dress"
+    ],
+    "question": "What event is the group trying to get ready for?",
+    "options": [
+      "A museum benefit",
+      "An opera premiere",
+      "A wedding reception"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One Where Ross and Rachel Take a Break",
+    "season": 3,
+    "episode": 15,
+    "clues": [
+      "An anniversary is ruined by work",
+      "A night out at a dance club",
+      "A picnic at the office goes badly"
+    ],
+    "question": "Where does the new acquaintance work?",
+    "options": [
+      "A bakery",
+      "A copy place",
+      "A record store"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One with the Jellyfish",
+    "season": 4,
+    "episode": 1,
+    "clues": [
+      "A trip to the beach",
+      "A painful sting needs urgent first aid",
+      "A very long letter must be agreed with"
+    ],
+    "question": "How long is the handwritten letter, counting sheets?",
+    "options": [
+      "Six pages",
+      "Twelve pages",
+      "Eighteen pages"
+    ],
+    "answer": 2
+  },
+  {
+    "title": "The One with the Embryos",
+    "season": 4,
+    "episode": 12,
+    "clues": [
+      "A fertility clinic appointment",
+      "A high-stakes trivia contest",
+      "The final question asks for a job title"
+    ],
+    "question": "What is wagered on the quiz?",
+    "options": [
+      "The apartments",
+      "A car",
+      "A vacation"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One with All the Thanksgivings",
+    "season": 5,
+    "episode": 8,
+    "clues": [
+      "A string of holiday flashbacks",
+      "A dropped knife costs someone part of a toe",
+      "An apology involves a fez and oversized sunglasses"
+    ],
+    "question": "What gets stuck on a head?",
+    "options": [
+      "A pumpkin",
+      "A turkey",
+      "A pie tin"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One Where Everybody Finds Out",
+    "season": 5,
+    "episode": 14,
+    "clues": [
+      "Apartment hunting across the street",
+      "A secret is spotted through a window",
+      "A game of who-knows-what escalates"
+    ],
+    "question": "Which piece of clothing is unbuttoned during the showdown?",
+    "options": [
+      "A blouse",
+      "A raincoat",
+      "A cardigan"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One with Unagi",
+    "season": 6,
+    "episode": 17,
+    "clues": [
+      "Valentine's Day gifts must be homemade",
+      "A self-defense class",
+      "A sushi word is used as a martial-arts concept"
+    ],
+    "question": "What is unagi?",
+    "options": [
+      "Sea urchin",
+      "Tuna belly",
+      "Freshwater eel"
+    ],
+    "answer": 2
+  },
+  {
+    "title": "The One with the Proposal, Part 2",
+    "season": 6,
+    "episode": 25,
+    "clues": [
+      "A plan to seem uninterested in marriage backfires",
+      "An old flame makes a competing offer",
+      "A surprise awaits behind the apartment door"
+    ],
+    "question": "What lights the apartment for the big moment?",
+    "options": [
+      "Fairy lights",
+      "Candles",
+      "Lanterns"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One with the Engagement Picture",
+    "season": 7,
+    "episode": 5,
+    "clues": [
+      "A couple needs a formal portrait",
+      "A photographer tries to capture a natural smile",
+      "A substitute poses for the final shot"
+    ],
+    "question": "Where is the photo meant to appear?",
+    "options": [
+      "In a newspaper",
+      "On a billboard",
+      "In a magazine"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One with the Holiday Armadillo",
+    "season": 7,
+    "episode": 10,
+    "clues": [
+      "A holiday lesson for a child",
+      "A Santa suit is sold out",
+      "An unusual animal costume is improvised"
+    ],
+    "question": "Which superhero joins the holiday visitors?",
+    "options": [
+      "Batman",
+      "Spider-Man",
+      "Superman"
+    ],
+    "answer": 2
+  },
+  {
+    "title": "The One Where They All Turn Thirty",
+    "season": 7,
+    "episode": 14,
+    "clues": [
+      "A series of birthday flashbacks",
+      "A shiny red sports car is bought",
+      "A milestone birthday cake"
+    ],
+    "question": "Why is the new car so hard to drive away?",
+    "options": [
+      "A flat tire",
+      "A tight parking spot",
+      "A dead battery"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One with the Rumor",
+    "season": 8,
+    "episode": 9,
+    "clues": [
+      "A Thanksgiving dinner",
+      "An old high school rumor resurfaces",
+      "Stretchy pants are borrowed to eat more"
+    ],
+    "question": "What kind of pants does someone wear to keep eating?",
+    "options": [
+      "Maternity pants",
+      "Sweatpants",
+      "Pajama pants"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One with the Secret Closet",
+    "season": 8,
+    "episode": 14,
+    "clues": [
+      "A locked door in an apartment",
+      "Lock-picking attempts with household tools",
+      "A very organized home turns out to have one exception"
+    ],
+    "question": "What is found behind the locked door?",
+    "options": [
+      "A hidden safe",
+      "A pet cat",
+      "A pile of clutter"
+    ],
+    "answer": 2
+  },
+  {
+    "title": "The One Where No One Proposes",
+    "season": 9,
+    "episode": 1,
+    "clues": [
+      "A hospital room after a birth",
+      "An engagement ring falls to the floor",
+      "A misunderstood kneeling gesture"
+    ],
+    "question": "How does the ring end up in the wrong hands?",
+    "options": [
+      "Hidden in a cake",
+      "Fallen from a jacket",
+      "Mailed by mistake"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The One in Barbados, Part 1",
+    "season": 9,
+    "episode": 23,
+    "clues": [
+      "A trip to a Caribbean island",
+      "A keynote speech at a science conference",
+      "A tropical storm keeps everyone indoors"
+    ],
+    "question": "What type of conference brings everyone to the island?",
+    "options": [
+      "Paleontology",
+      "Fashion",
+      "Culinary"
+    ],
+    "answer": 0
+  },
+  {
+    "title": "The One with the Cake",
+    "season": 10,
+    "episode": 4,
+    "clues": [
+      "A first birthday party",
+      "A cake decorated in an awkward shape",
+      "A video message recorded for the future"
+    ],
+    "question": "What does the cake become after a last-minute repair?",
+    "options": [
+      "A train",
+      "A bunny",
+      "A castle"
+    ],
+    "answer": 1
+  },
+  {
+    "title": "The Last One, Part 2",
+    "season": 10,
+    "episode": 18,
+    "clues": [
+      "A rush to an airport gate",
+      "A pet chick and duck go missing",
+      "Apartment keys are left on a counter"
+    ],
+    "question": "Which city is the departing flight bound for?",
+    "options": [
+      "London",
+      "Rome",
+      "Paris"
+    ],
+    "answer": 2
+  }
+]
