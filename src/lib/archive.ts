@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import episodes from '../data/episodes.json'
-import { isBonusCorrect, type GameState } from './game'
-import { localDateKey, selectPuzzle } from './schedule'
-import { loadGame } from './storage'
+
+const pad = (value: number): string => String(value).padStart(2, '0')
+
+export function localDateKey(date: Date = new Date()): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
 
 export const FIRST_DATE = '2026-01-01'
 
@@ -60,26 +62,4 @@ export function useArchive(): { today: string; dateKey: string; select: (key: st
   const dateKey = selected !== null && validDate(selected, today) ? selected : today
 
   return { today, dateKey, select }
-}
-
-export function getStreaks(today: string, current: GameState): { episode: number; bonus: number } {
-  const load = (key: string): GameState | null => (key === current.dateKey ? current : loadGame(key))
-  const todayState = load(today)
-  let key = todayState?.phase === 'complete' ? today : shiftDate(today, -1)
-  let episode = 0
-  let bonus = 0
-  let episodeOn = true
-  let bonusOn = true
-
-  while (key >= FIRST_DATE && (episodeOn || bonusOn)) {
-    const state = load(key)
-    const done = state !== null && state.phase === 'complete' && state.dateKey === key ? state : null
-    episodeOn &&= done?.solved === true
-    if (episodeOn) episode++
-    bonusOn &&= done !== null && isBonusCorrect(done, selectPuzzle(episodes, key))
-    if (bonusOn) bonus++
-    key = shiftDate(key, -1)
-  }
-
-  return { episode, bonus }
 }

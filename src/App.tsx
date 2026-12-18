@@ -1,28 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import episodesData from './data/episodes.json'
-import {
-  MAX_GUESSES,
-  answerBonus,
-  createGame,
-  guessEpisode,
-  isBonusCorrect,
-  isEliminated,
-  remainingGuesses,
-  visibleClueCount,
-  type Episode,
-  type GameState,
-  type Puzzle,
-} from './lib/game'
-import { loadGame, saveGame } from './lib/storage'
+import { Quotes } from './Quotes'
+import { ArchiveNav } from './Results'
 import { useArchive } from './lib/archive'
-import { ArchiveNav, ShareResult, Streaks } from './Results'
-import { selectPuzzle } from './lib/schedule'
-
-const episodes = episodesData as Episode[]
-
-type OptionStatus = 'idle' | 'eliminated' | 'correct'
-
-const guessCount = (count: number): string => `${count} ${count === 1 ? 'guess' : 'guesses'}`
 
 function formatDate(dateKey: string): string {
   const [year, month, day] = dateKey.split('-').map(Number)
@@ -32,25 +10,6 @@ function formatDate(dateKey: string): string {
     day: 'numeric',
     year: 'numeric',
   })
-}
-
-function feedbackFor(state: GameState, puzzle: Puzzle): string {
-  const used = state.guesses.length
-  switch (state.phase) {
-    case 'guessing':
-      if (used === 0) return `Start with the first clue. You have ${guessCount(MAX_GUESSES)}.`
-      return `Not that one${
-        used < puzzle.episode.clues.length ? ' — a new clue is on the table' : ''
-      }. ${guessCount(remainingGuesses(state))} left.`
-    case 'bonus':
-      return state.solved
-        ? `Nailed it in ${guessCount(used)}! One bonus detail before the reveal.`
-        : 'Out of guesses. Answer the bonus detail to see the episode.'
-    case 'complete':
-      return isBonusCorrect(state, puzzle)
-        ? 'Bonus correct! Here is the full reveal.'
-        : 'Bonus missed — here is the full reveal.'
-  }
 }
 
 function CoffeeCup() {
@@ -98,190 +57,15 @@ function CoffeeCup() {
   )
 }
 
-function Rules() {
-  return (
-    <section className="panel rules" aria-labelledby="rules-heading">
-      <h2 id="rules-heading" className="panel__title">
-        How to play
-      </h2>
-      <ol className="rules__list">
-        <li>Pick the episode from the clues. You get {MAX_GUESSES} guesses. Each miss unlocks another clue until the bonus.</li>
-        <li>Finish the bonus to record your results and share without spoilers.</li>
-        <li>Consecutive daily wins count separately for episodes and bonuses. Fill gaps in the archive to extend a streak.</li>
-        <li>The full answer appears at the end. Use the date picker to revisit puzzles saved on this device.</li>
-      </ol>
-    </section>
-  )
-}
-
-function OptionBadge({ status }: { status: OptionStatus }) {
-  if (status === 'idle') return null
-  return (
-    <span role="img" aria-label={status === "correct" ? "Correct" : "Incorrect"} className={`option__badge option__badge--${status}`}>
-      {status === 'correct' ? '✓' : '✕'}
-    </span>
-  )
-}
-
-function Game({ puzzle, today }: { puzzle: Puzzle; today: string }) {
-  const [state, setState] = useState<GameState>(
-    () => loadGame(puzzle.dateKey) ?? createGame(puzzle.dateKey),
-  )
-  const optionsRef = useRef<HTMLUListElement>(null)
-  const bonusRef = useRef<HTMLHeadingElement>(null)
-  const revealRef = useRef<HTMLHeadingElement>(null)
-  const pendingFocus = useRef(false)
-
-  useEffect(() => {
-    saveGame(state)
-    if (!pendingFocus.current) return
-    pendingFocus.current = false
-    if (state.phase === 'guessing') {
-      optionsRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
-    } else if (state.phase === 'bonus') {
-      bonusRef.current?.focus()
-    } else {
-      revealRef.current?.focus()
-    }
-  }, [state])
-
-  const { episode, options, correctIndex } = puzzle
-  const guessing = state.phase === 'guessing'
-  const complete = state.phase === 'complete'
-  const clueCount = visibleClueCount(state, puzzle)
-
-  const guess = (choice: number) => {
-    pendingFocus.current = true
-    setState((current) => guessEpisode(current, puzzle, choice))
-  }
-
-  const answer = (choice: number) => {
-    pendingFocus.current = true
-    setState((current) => answerBonus(current, puzzle, choice))
-  }
-
-  const episodeStatus = (index: number): OptionStatus => {
-    if (isEliminated(state, puzzle, index)) return 'eliminated'
-    if (index === correctIndex && (state.solved || complete)) return 'correct'
-    return 'idle'
-  }
-
-  const bonusStatus = (index: number): OptionStatus => {
-    if (!complete) return 'idle'
-    if (index === episode.answer) return 'correct'
-    return index === state.bonusChoice ? 'eliminated' : 'idle'
-  }
-
-  return (
-    <>
-      <section className="panel clues" aria-labelledby="clues-heading">
-        <h2 id="clues-heading" className="panel__title">
-          Clues
-        </h2>
-        <ol className="clues__list" aria-live="polite">
-          {episode.clues.slice(0, clueCount).map((clue, index) => (
-            <li key={index} className="clues__item">
-              {clue}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="panel guesses" aria-labelledby="guesses-heading">
-        <h2 id="guesses-heading" className="panel__title">
-          Which episode is it?
-        </h2>
-        {guessing && (
-          <p className="guesses__count">
-            {remainingGuesses(state)} of {MAX_GUESSES} guesses left
-          </p>
-        )}
-        <ul className="options" ref={optionsRef}>
-          {options.map((title, index) => {
-            const status = episodeStatus(index)
-            return (
-              <li key={title} className="options__item">
-                <button
-                  type="button"
-                  className={`option option--${status}`}
-                  disabled={!guessing || state.guesses.includes(index)}
-                  onClick={() => guess(index)}
-                >
-                  <span className="option__label">{title}</span>
-                  <OptionBadge status={status} />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
-
-      <p className="feedback" role="status" aria-live="polite">
-        {feedbackFor(state, puzzle)}
-      </p>
-
-      {!guessing && (
-        <section className="panel bonus" aria-labelledby="bonus-heading">
-          <h2 id="bonus-heading" className="panel__title" ref={bonusRef} tabIndex={-1}>
-            Bonus detail
-          </h2>
-          <p className="bonus__question">{episode.question}</p>
-          <ul className="options options--bonus">
-            {episode.options.map((option, index) => {
-              const status = bonusStatus(index)
-              return (
-                <li key={index} className="options__item">
-                  <button
-                    type="button"
-                    className={`option option--${status}`}
-                    disabled={state.phase !== 'bonus'}
-                    onClick={() => answer(index)}
-                  >
-                    <span className="option__label">{option}</span>
-                    <OptionBadge status={status} />
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
-
-      {complete && (
-        <section className="panel reveal" aria-labelledby="reveal-heading">
-          <h2 id="reveal-heading" className="panel__title" ref={revealRef} tabIndex={-1}>
-            Episode reveal
-          </h2>
-          <p className="reveal__title">{episode.title}</p>
-          <p className="reveal__meta">
-            Season {episode.season} · Episode {episode.episode}
-          </p>
-          <dl className="reveal__summary">
-            <dt>Episode</dt>
-            <dd>{state.solved ? `Solved in ${guessCount(state.guesses.length)}` : 'Not solved'}</dd>
-            <dt>Bonus</dt>
-            <dd>
-              {isBonusCorrect(state, puzzle) ? 'Correct' : 'Missed'} — {episode.options[episode.answer]}
-            </dd>
-          </dl>
-          <ShareResult state={state} puzzle={puzzle} />
-        </section>
-      )}
-      <Streaks state={state} today={today} />
-    </>
-  )
-}
-
 export default function App() {
   const { today, dateKey, select } = useArchive()
-  const puzzle = useMemo(() => selectPuzzle(episodes, dateKey), [dateKey])
 
   return (
     <div className="app">
       <header className="masthead">
         <CoffeeCup />
         <div className="masthead__text">
-          <p className="masthead__eyebrow">Friends · Daily episode quiz</p>
+          <p className="masthead__eyebrow">Friends · Daily quote challenge</p>
           <h1 className="masthead__title">The One Where You Guessed</h1>
           <p className="masthead__date">
             <time dateTime={dateKey}>{formatDate(dateKey)}</time>
@@ -289,12 +73,12 @@ export default function App() {
         </div>
       </header>
       <ArchiveNav dateKey={dateKey} today={today} select={select} />
-      <main className="board">
-        <Rules />
-        <Game today={today} key={dateKey} puzzle={puzzle} />
-      </main>
+      <Quotes date={dateKey} today={today} />
       <footer className="footer">
-        <p>Unofficial fan quiz · A new puzzle is brewed at local midnight.</p>
+        <p>
+          Unofficial fan quiz · New puzzle at local midnight ·{' '}
+          <a href={import.meta.env.BASE_URL + 'data/NOTICE.txt'}>Transcript credits</a>
+        </p>
       </footer>
     </div>
   )
