@@ -14,7 +14,9 @@ import {
   type Puzzle,
 } from './lib/game'
 import { loadGame, saveGame } from './lib/storage'
-import { localDateKey, selectPuzzle } from './lib/schedule'
+import { useArchive } from './lib/archive'
+import { ArchiveNav, ShareResult, Streaks } from './Results'
+import { selectPuzzle } from './lib/schedule'
 
 const episodes = episodesData as Episode[]
 
@@ -46,8 +48,8 @@ function feedbackFor(state: GameState, puzzle: Puzzle): string {
         : 'Out of guesses. Answer the bonus detail to see the episode.'
     case 'complete':
       return isBonusCorrect(state, puzzle)
-        ? 'Bonus correct! Here is today’s full reveal.'
-        : 'Bonus missed — here is today’s full reveal.'
+        ? 'Bonus correct! Here is the full reveal.'
+        : 'Bonus missed — here is the full reveal.'
   }
 }
 
@@ -103,10 +105,10 @@ function Rules() {
         How to play
       </h2>
       <ol className="rules__list">
-        <li>Read the clue and pick the episode it describes.</li>
-        <li>Each miss crosses out that title and pours one more clue — {MAX_GUESSES} guesses in all.</li>
-        <li>Win or not, answer one bonus detail about the episode.</li>
-        <li>The full answer appears at the end. Today’s progress is saved on this device.</li>
+        <li>Pick the episode from the clues. You get {MAX_GUESSES} guesses. Each miss unlocks another clue until the bonus.</li>
+        <li>Finish the bonus to record your results and share without spoilers.</li>
+        <li>Consecutive daily wins count separately for episodes and bonuses. Fill gaps in the archive to extend a streak.</li>
+        <li>The full answer appears at the end. Use the date picker to revisit puzzles saved on this device.</li>
       </ol>
     </section>
   )
@@ -121,7 +123,7 @@ function OptionBadge({ status }: { status: OptionStatus }) {
   )
 }
 
-function Game({ puzzle }: { puzzle: Puzzle }) {
+function Game({ puzzle, today }: { puzzle: Puzzle; today: string }) {
   const [state, setState] = useState<GameState>(
     () => loadGame(puzzle.dateKey) ?? createGame(puzzle.dateKey),
   )
@@ -248,7 +250,7 @@ function Game({ puzzle }: { puzzle: Puzzle }) {
       {complete && (
         <section className="panel reveal" aria-labelledby="reveal-heading">
           <h2 id="reveal-heading" className="panel__title" ref={revealRef} tabIndex={-1}>
-            Today’s episode
+            Episode reveal
           </h2>
           <p className="reveal__title">{episode.title}</p>
           <p className="reveal__meta">
@@ -262,26 +264,16 @@ function Game({ puzzle }: { puzzle: Puzzle }) {
               {isBonusCorrect(state, puzzle) ? 'Correct' : 'Missed'} — {episode.options[episode.answer]}
             </dd>
           </dl>
-          <p className="reveal__next">Come back tomorrow for a fresh pour.</p>
+          <ShareResult state={state} puzzle={puzzle} />
         </section>
       )}
+      <Streaks state={state} today={today} />
     </>
   )
 }
 
 export default function App() {
-  const [dateKey, setDateKey] = useState(() => localDateKey())
-
-  useEffect(() => {
-    const sync = () => setDateKey(localDateKey())
-    const timer = window.setInterval(sync, 60_000)
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', sync)
-    }
-  }, [])
-
+  const { today, dateKey, select } = useArchive()
   const puzzle = useMemo(() => selectPuzzle(episodes, dateKey), [dateKey])
 
   return (
@@ -296,9 +288,10 @@ export default function App() {
           </p>
         </div>
       </header>
+      <ArchiveNav dateKey={dateKey} today={today} select={select} />
       <main className="board">
         <Rules />
-        <Game key={dateKey} puzzle={puzzle} />
+        <Game today={today} key={dateKey} puzzle={puzzle} />
       </main>
       <footer className="footer">
         <p>Unofficial fan quiz · A new puzzle is brewed at local midnight.</p>

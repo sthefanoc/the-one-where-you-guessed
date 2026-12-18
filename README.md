@@ -1,13 +1,16 @@
 # The One Where You Guessed
 
-A daily Friends trivia game. Each day you get one episode: read the clues, pick the episode title from four options, then answer a bonus question about it.
+In this daily Friends trivia game, read the clues, pick one of four episode titles and answer a bonus question.
 
 ## How it plays
 
-- Four episode-title buttons; one clue is shown to start.
+- Start with one clue and four episode titles.
 - Each miss disables that button. The first two misses reveal another clue. Repeating a guess does nothing.
 - Solving it, or making three wrong guesses, unlocks the bonus question.
-- Progress is saved in `localStorage`, so reloading keeps today's game.
+- Use the arrows or date picker to play any day from January 1, 2026 through today. Today follows the local calendar at midnight. An earlier selection stays open.
+- Each day has a separate `localStorage` save. The app replays the choices when loading a save and ignores inconsistent results.
+- Finish the bonus to count both rounds. Episode and bonus streaks count consecutive wins by puzzle date. Until you finish today, streaks run through yesterday. Playing missing days can restore a run.
+- Share a completed result without giving away the episode or bonus answer. Devices without native sharing use the clipboard.
 
 ## Commands
 
@@ -21,7 +24,9 @@ pnpm build      # production build
 
 ## Project layout
 
-- `src/App.tsx` – UI and persistence.
+- `src/App.tsx` and `src/Results.tsx` – quiz, archive controls, streaks and sharing.
+- `src/lib/archive.ts` – calendar navigation and streaks.
+- `src/lib/storage.ts` and `src/lib/replay.ts` – persistence and validation.
 - `src/lib/schedule.ts` – `localDateKey(date?)` and `selectPuzzle(episodes, dateKey)`.
 - `src/lib/game.ts` – pure state transitions: `createGame`, `guessEpisode`, `answerBonus`, `visibleClueCount`.
 - `src/data/episodes.json` – puzzle data.

@@ -1,3 +1,6 @@
+import episodes from '../data/episodes.json'
+import { selectPuzzle } from './schedule'
+import { replay } from './replay'
 import { MAX_GUESSES, OPTION_COUNT, type GameState, type Phase } from './game'
 
 const KEY_PREFIX = 'the-one-where-you-guessed:v1:'
@@ -44,7 +47,7 @@ export function loadGame(
     const raw = store.getItem(storageKey(dateKey))
     if (!raw) return null
     const parsed: unknown = JSON.parse(raw)
-    return isGameState(parsed, dateKey) ? parsed : null
+    return isGameState(parsed, dateKey) ? replay(parsed, selectPuzzle(episodes, dateKey)) : null
   } catch {
     return null
   }
