@@ -1,0 +1,105 @@
+.modes,
+.quotes .actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.modes {
+  margin: 1rem auto;
+}
+.modes button,
+.quotes button,
+.quotes input,
+.quotes select {
+  font: inherit;
+  color: var(--plum);
+  background: var(--paper);
+  border: 1px solid var(--plum);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+.modes button,
+.quotes button {
+  cursor: pointer;
+  font-weight: bold;
+}
+.modes button[aria-pressed='true'],
+.quotes button:enabled:hover,
+.quotes form button {
+  background: var(--plum);
+  color: var(--paper);
+}
+.quotes :disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+}
+.quote-grid .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quotes blockquote {
+  margin: 0.6rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--ochre);
+  line-height: 1.4;
+  font-size: 1.2rem;
+}
+.quotes blockquote strong {
+  display: block;
+  font: bold 0.75rem var(--caps, sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+.quotes .anchor {
+  background: #f8e6c4;
+  border-color: var(--coral);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+.quotes .actions {
+  justify-content: flex-start;
+  margin: 1rem 0;
+}
+.quotes form label {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1;
+}
+.quotes form button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.quotes li {
+  margin-top: 0.6rem;
+}
+.quotes p {
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.quote-streak {
+  margin-top: 1rem;
+  text-align: center;
+  background: var(--plum);
+  color: var(--paper);
+  border-radius: 0.7rem;
+  padding: 1rem;
+}
+@media (max-width: 720px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+  .quotes .actions button,
+  .modes button {
+    padding: 0.5rem;
+    font-size: 0.92rem;
+  }
+}

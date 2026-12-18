@@ -1,8 +1,21 @@
 # The One Where You Guessed
 
-In this daily Friends trivia game, read the clues, pick one of four episode titles and answer a bonus question.
+A daily Friends quote game spanning all 236 episodes. Start the app with `pnpm install` and `pnpm dev`. The processed data ships with the project. No file picker or external data service is needed.
 
-## How it plays
+## Quote challenge
+
+- Read the highlighted quote. Add up to five lines before or after it in the same scene.
+- Guess the season and episode together. Each of three distinct attempts records the number of lines used and checks each field separately.
+- After a win or three misses, search for the speaker of the original quote. Finish to reveal the names, episode title, air date and episode guide.
+- Share the starting quote and your results without revealing the answer. The archive starts January 1, 2026. Daily progress and independent episode and speaker streaks stay in this browser.
+
+## Rebuild the quote data
+
+Place the ten Emory season files named `friends_season_01.json` through `friends_season_10.json` in `data/raw/`. Run `pnpm data:prepare` and `pnpm test`. Commit the generated schedule and seasons together. Changing the schedule creates a new save namespace. See [the development article](docs/friends-transcripts.md).
+
+Dialogue comes from the supplied [Emory Character Mining corpus](https://github.com/emorynlp/character-mining). See its [notice](public/data/NOTICE.txt) and [license](public/data/LICENSE.txt). The game filters, normalizes and reorganizes the transcripts. [TVmaze](https://www.tvmaze.com/shows/431/friends/episodes) provides episode titles, air dates and links in `src/data/guide.json` under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Optional Friends trivia
 
 - Start with one clue and four episode titles.
 - Each miss disables that button. The first two misses reveal another clue. Repeating a guess does nothing.
@@ -32,11 +45,11 @@ pnpm build      # production build
 - `src/data/episodes.json` – puzzle data.
 - `src/__tests__/game.test.tsx` – schedule, data, logic and UI tests.
 
-## Scheduling
+## Trivia scheduling
 
 Days are keyed by the player's local date (`YYYY-MM-DD`). Episodes follow a fixed shuffled order that repeats every 21 days, so no episode appears twice within any 21-day window. Decoy titles and option order are seeded by the date, so a repeated episode gets fresh decoys.
 
-## Data conventions
+## Trivia data conventions
 
 Each entry in `src/data/episodes.json`:
 
@@ -60,7 +73,7 @@ Each entry in `src/data/episodes.json`:
 
 Run `pnpm test` to check structure and uniqueness. Verify episode details and clue difficulty manually.
 
-## Sources
+## Trivia sources
 
 Clues and bonus questions are original writing. Don't copy dialogue, synopses or other text from scripts or websites. Check titles, season/episode numbers and bonus answers against published episode guides before adding an entry.
 
