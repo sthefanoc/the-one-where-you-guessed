@@ -67,6 +67,19 @@
   gap: 0.3rem;
   flex: 1;
 }
+.quotes form .actions label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 100%;
+}
+.quotes select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.quotes .selected-title {
+  margin: 0;
+  font-style: italic;
+}
 .quotes form button {
   width: 100%;
   margin-top: 0.5rem;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadPuzzle, matches, read, streaks, type Puzzle } from './lib/quotes'
+import { episodeInfo, loadPuzzle, matches, read, streaks, type Puzzle } from './lib/quotes'
 import './quotes.css'
 
 export function Quotes({ date, today }: { date: string; today: string }) {
@@ -187,11 +187,14 @@ function RoundView({ book, scene, start, date, today }: Puzzle & { date: string;
                   >
                     <option value={0}>Pick</option>
                     {[...(book.seasons.get(season) || [])].map((n) => (
-                      <option key={n}>{n}</option>
+                      <option key={n} value={n}>
+                        {n} · {episodeInfo(season, n).title}
+                      </option>
                     ))}
                   </select>
                 </label>
               </div>
+              {episode > 0 && <p className="selected-title">{episodeInfo(season, episode).title}</p>}
               <button disabled={!episode || duplicate}>
                 {duplicate ? 'Already tried' : 'Guess episode'}
               </button>
@@ -245,6 +248,8 @@ function RoundView({ book, scene, start, date, today }: Puzzle & { date: string;
           <ol aria-live="polite">
             {guesses.map((g) => (
               <li key={g.season + '-' + g.episode}>
+                <strong>{episodeInfo(g.season, g.episode).title}</strong>
+                <br />
                 S{g.season} {g.season === scene.season ? '✓' : '✗'} · E{g.episode}{' '}
                 {g.episode === scene.episode ? '✓' : '✗'} · {g.lines}{' '}
                 {g.lines === 1 ? 'line' : 'lines'}
