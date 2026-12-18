@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import App from '../App'
 import { catalog, read, streaks, type Schedule } from '../lib/quotes'
-import { localDateKey } from '../lib/schedule'
+import { localDateKey } from '../lib/archive'
 
 const file = (name: string) => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'))
 const data: Schedule = file('schedule')
@@ -44,6 +44,8 @@ it('loads only the selected season, recovers from failure and restores the bonus
   fetcher.mockRejectedValueOnce(Error('offline'))
   vi.stubGlobal('fetch', fetcher)
   render(<App />)
+  expect(screen.queryByRole('navigation', { name: 'Game mode' })).toBeNull()
+  expect(screen.queryByRole('button', { name: /trivia/i })).toBeNull()
   fireEvent.click(await screen.findByText('Try again'))
   await screen.findByText('Which episode?')
   expect(fetcher.mock.calls.map(([url]) => url)).toEqual([

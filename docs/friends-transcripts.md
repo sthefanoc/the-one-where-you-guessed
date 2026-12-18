@@ -42,4 +42,15 @@ A save contains the hint counts, attempts and bonus answer. The key includes a d
 
 The automated checks match every scheduled reference to its line and speaker, verify coverage, and simulate a failed request followed by a retry. The browser walkthrough covers a hint, reload, correct episode, speaker bonus, clipboard sharing and a trip back to the first archive date.
 
-The reveal uses [TVmaze episode metadata](https://www.tvmaze.com/shows/431/friends/episodes). The [source notice](../public/data/NOTICE.txt) records the transcript credits. The optional trivia game keeps its original saves and scoring rules.
+The reveal uses [TVmaze episode metadata](https://www.tvmaze.com/shows/431/friends/episodes). The [source notice](../public/data/NOTICE.txt) records the transcript credits.
+
+## One game across the archive
+
+Opening the site takes you straight to the daily quote. Visiting an earlier date changes the scene while keeping the same rules, controls and scoring. The archive owns the selected date and passes it directly to the quote screen.
+
+```tsx
+<ArchiveNav dateKey={dateKey} today={today} select={select} />
+<Quotes date={dateKey} today={today} />
+```
+
+The quote schedule and storage keys remain unchanged. A player halfway through a scene can return to the same highlighted line and attempt history. The app leaves older unrelated browser records untouched. Only quote results count toward the two streaks.

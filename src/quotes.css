@@ -1,4 +1,3 @@
-.modes,
 .quotes .actions {
   display: flex;
   gap: 0.65rem;
@@ -6,10 +5,6 @@
   justify-content: center;
   flex-wrap: wrap;
 }
-.modes {
-  margin: 1rem auto;
-}
-.modes button,
 .quotes button,
 .quotes input,
 .quotes select {
@@ -22,12 +17,10 @@
   min-height: 44px;
   max-width: 100%;
 }
-.modes button,
 .quotes button {
   cursor: pointer;
   font-weight: bold;
 }
-.modes button[aria-pressed='true'],
 .quotes button:enabled:hover,
 .quotes form button {
   background: var(--plum);
@@ -97,8 +90,7 @@
   .quote-grid {
     grid-template-columns: 1fr;
   }
-  .quotes .actions button,
-  .modes button {
+  .quotes .actions button {
     padding: 0.5rem;
     font-size: 0.92rem;
   }

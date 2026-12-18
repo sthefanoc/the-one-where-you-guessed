@@ -1,11 +1,15 @@
 # The One Where You Guessed
-An unofficial daily Friends episode quiz for mobile and desktop. Use the sibling Office project's React, TS, Vite, pnpm and Vitest structure. Build original gameplay and artwork from scratch. No transcript, character depictions, dialogue, copied assets or character guessing.
 
-## PR 1 • Daily episode quiz
-- Local date selects an identical challenge across devices. Include at least 20 curated episodes spanning all ten seasons with accurate episode metadata and original object, place or event clues.
-- Reveal progressive clues, choose from four episode titles, allow three distinct tries with feedback, then play one multiple choice detail bonus. Reveal answer and season/episode, preserve progress on reload.
-- Accessible responsive interface with original illustrated café theme, keyboard controls, rules, automated engine and UI tests. Document development and data conventions.
+The daily Friends quote challenge is the only game. Opening the site loads the current local date, the shared schedule and the selected season.
 
-## PR 2 • Archive and results
-- Navigate dates from 2026-01-01 through local today. Isolate saved games and handle day changes. Calculate separate chronological episode and bonus streaks.
-- Spoiler-free native share with clipboard fallback, help and statistics. Validate date boundaries, persistence, streaks and share output with automated tests and check mobile and desktop layouts.
+## Round
+
+- Highlight one starting quote and anonymize the speakers. Allow up to five additional lines from either side without crossing a scene boundary.
+- Accept three distinct season and episode pairs. Show separate feedback for both fields and the number of visible lines at each attempt.
+- After solving or exhausting the attempts, ask who said the starting quote. Reveal the speaker names, episode title, air date and guide after the bonus.
+
+## Archive and results
+
+- Navigate from January 1, 2026 through local today. Keep progress by date and compute separate episode and speaker streaks.
+- Share the opening quote and score with native sharing or clipboard fallback.
+- Validate all 236 episodes, calendar boundaries, recovery from failed requests, persistence and responsive layouts.
