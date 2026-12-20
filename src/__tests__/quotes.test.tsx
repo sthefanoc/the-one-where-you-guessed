@@ -110,3 +110,21 @@ it('allows a speaker streak after three misses and rejects duplicate guesses', (
   save()
   expect(read(book, date).guesses).toEqual([])
 })
+
+it('jumps to an archive date only when the player confirms it', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => ({ ok: true, json: async () => JSON.parse(readFileSync('public' + url, 'utf8')) })),
+  )
+  render(<App />)
+  await screen.findByText('Name That Episode')
+  fireEvent.click(screen.getByRole('button', { name: 'Archive' }))
+  const input = screen.getByLabelText('Jump to date')
+  fireEvent.change(input, { target: { value: '2026-01-02' } })
+  // Editing the field alone must not navigate or close the dialog.
+  expect(screen.getByRole('button', { name: 'Go' })).toBeTruthy()
+  expect(screen.getAllByText(/Script #\d{3}/)[0].textContent).not.toContain('#002')
+  fireEvent.click(screen.getByRole('button', { name: 'Go' }))
+  expect(await screen.findByText(/Script #002/)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Go' })).toBeNull()
+})

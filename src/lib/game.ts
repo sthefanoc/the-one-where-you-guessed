@@ -44,7 +44,13 @@ export type Stats = {
  * Derives every statistic from the per-date saves, so the stats can never
  * drift from the puzzles the player actually finished.
  */
-export function summarize(book: Catalog, today: string): Stats {
+export function summarize(
+  book: Catalog,
+  today: string,
+  current?: { date: string; round: Round },
+): Stats {
+  // The in-memory round wins over storage, so stats stay right if saving failed.
+  const load = (key: string) => (current?.date === key ? current.round : read(book, key))
   const stats: Stats = {
     played: 0,
     won: 0,
@@ -61,7 +67,7 @@ export function summarize(book: Catalog, today: string): Stats {
   let episodeRun = 0
   let speakerRun = 0
   for (let key = FIRST_DATE; key <= today; key = shiftDate(key, 1)) {
-    const round = read(book, key)
+    const round = load(key)
     const { scene, answer } = book.puzzle(key)
     const status = roundStatus(round, scene)
     const done = isComplete(round)
@@ -93,9 +99,9 @@ export function summarize(book: Catalog, today: string): Stats {
     stats.maxEpisodeStreak = Math.max(stats.maxEpisodeStreak, episodeRun)
     stats.maxSpeakerStreak = Math.max(stats.maxSpeakerStreak, speakerRun)
   }
-  const current = streaks(book, today, today, read(book, today))
-  stats.episodeStreak = current.episode
-  stats.speakerStreak = current.speaker
+  const run = streaks(book, today, current?.date ?? today, load(current?.date ?? today))
+  stats.episodeStreak = run.episode
+  stats.speakerStreak = run.speaker
   return stats
 }
 

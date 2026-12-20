@@ -46,7 +46,6 @@ export default function App() {
   const [saved, setSaved] = useState<{ date: string; round: Round }>()
   const [failed, setFailed] = useState(false)
   const [retry, setRetry] = useState(0)
-  const [revision, setRevision] = useState(0)
   const [saveError, setSaveError] = useState(false)
   const [share, setShare] = useState({ date: '', message: '' })
   const [bonusFocus, setBonusFocus] = useState(false)
@@ -72,10 +71,10 @@ export default function App() {
     }
   }, [dateKey, retry])
 
-  // Stats are derived from every saved day, so recompute after each change.
+  // Stats are derived from every saved day plus the round in memory.
   const stats = useMemo(
-    () => (book ? summarize(book, today) : EMPTY_STATS),
-    [book, today, revision],
+    () => (book ? summarize(book, today, saved) : EMPTY_STATS),
+    [book, today, saved],
   )
 
   const ready = puzzle?.date === dateKey && saved?.date === dateKey
@@ -94,7 +93,6 @@ export default function App() {
     } catch {
       setSaveError(true)
     }
-    setRevision((r) => r + 1)
   }
 
   async function shareRound() {
@@ -247,6 +245,7 @@ export default function App() {
       </footer>
 
       <ArchiveDialog
+        key={'archive-' + dateKey}
         isOpen={dialog === 'archive'}
         onClose={closeDialog}
         today={today}

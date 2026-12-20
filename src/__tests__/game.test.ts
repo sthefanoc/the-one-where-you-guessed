@@ -49,6 +49,16 @@ describe('summarize', () => {
     expect(stats.days['2026-01-04']).toBe('won')
   })
 
+  it('counts the in-memory round when it could not be saved', () => {
+    const round = win(today)
+    const stats = summarize(book, today, { date: today, round })
+    expect(stats.played).toBe(1)
+    expect(stats.episodeStreak).toBe(1)
+    expect(stats.speakerStreak).toBe(1)
+    expect(stats.days[today]).toBe('won')
+    expect(summarize(book, today).played).toBe(0)
+  })
+
   it('marks in-progress, bonus-pending and missed days', () => {
     const { scene } = book.puzzle('2026-01-02')
     const miss = scene.season === 1 ? 2 : 1
