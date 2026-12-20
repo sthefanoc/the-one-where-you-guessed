@@ -8,6 +8,9 @@ A daily Friends quote game spanning all 236 episodes. Start the app with `pnpm i
 - Guess the season and episode together. Each of three distinct attempts records the number of lines used and checks each field separately.
 - After a win or three misses, search for the speaker of the original quote. Finish to reveal the names, episode title, air date and episode guide.
 - Share the starting quote and your results without revealing the answer. The archive starts January 1, 2026. Daily progress and independent episode and speaker streaks stay in this browser.
+- The header opens the archive (every script since January 1, 2026 with its result), the rules and a stats panel with win rates, current and best streaks, the guess distribution and a countdown to the next script.
+
+The look is a Central Perk take on a shooting script: purple door, yellow peephole frame, orange couch accents, Tailwind CSS v4 and lucide icons. It follows the layout of the companion *The Office* game, [That's When She Said](https://github.com/sthefanoc/thats-when-she-said).
 
 ## Rebuild the quote data
 
@@ -27,8 +30,9 @@ pnpm build      # production build
 
 ## Project layout
 
-- `src/App.tsx` and `src/Results.tsx` display the daily puzzle and archive navigation.
-- `src/Quotes.tsx` handles hints, guesses, the speaker bonus and sharing.
+- `src/App.tsx` loads the selected day, saves progress and wires the dialogs.
+- `src/components/` holds the UI: `Header`, `ArchiveNavBar`, `ScriptPage` (scene and line reveal), `GuessForm`, `BonusRound` (speaker autocomplete), `EpisodeCard` (reveal), `AttemptLog`, `StatsPanel`, `ArchiveDialog`, `HowToPlayDialog` and `ModalDialog`.
 - `src/lib/quotes.ts` loads the selected season, validates saves and calculates streaks.
+- `src/lib/game.ts` derives round status, stats, the share text and speaker suggestions.
 - `src/lib/archive.ts` handles local dates, midnight rollover and archive bounds.
 - `public/data/` contains the generated schedule, seasons and attribution.
