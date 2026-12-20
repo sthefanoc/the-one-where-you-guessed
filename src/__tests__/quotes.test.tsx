@@ -44,42 +44,54 @@ it('loads only the selected season, recovers from failure and restores the bonus
   fetcher.mockRejectedValueOnce(Error('offline'))
   vi.stubGlobal('fetch', fetcher)
   render(<App />)
-  expect(screen.queryByRole('navigation', { name: 'Game mode' })).toBeNull()
-  expect(screen.queryByRole('button', { name: /trivia/i })).toBeNull()
-  fireEvent.click(await screen.findByText('Try again'))
-  await screen.findByText('Which episode?')
+  fireEvent.click(await screen.findByRole('button', { name: /Try again/ }))
+  await screen.findByText('Name That Episode')
   expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
     '/data/schedule.json',
     '/data/schedule.json',
     '/data/season-' + scene.season + '.json',
   ])
-  expect(document.querySelector('input[type=file]')).toBeNull()
+  expect(screen.getAllByTestId('scene-line')).toHaveLength(1)
+  expect(screen.getByText('Speaker A')).toBeTruthy()
   for (let i = 0; i < 5; i++) {
-    const prev = screen.getByText(/Previous line/) as HTMLButtonElement
-    fireEvent.click(prev.disabled ? screen.getByText(/Next line/) : prev)
+    const prev = screen.getByRole('button', { name: /Previous line/ }) as HTMLButtonElement
+    fireEvent.click(prev.disabled ? screen.getByRole('button', { name: /Next line/ }) : prev)
   }
-  expect(document.querySelectorAll('blockquote').length).toBe(6)
-  expect((screen.getByText(/Next line/) as HTMLButtonElement).disabled).toBe(true)
-  const seasonPicker = screen.getByLabelText('Season')
+  expect(screen.getAllByTestId('scene-line')).toHaveLength(6)
+  expect((screen.getByRole('button', { name: /Next line/ }) as HTMLButtonElement).disabled).toBe(true)
+  const seasonPicker = screen.getByLabelText(/Season/) as HTMLSelectElement
   const episodePicker = screen.getByLabelText('Episode') as HTMLSelectElement
-  fireEvent.change(seasonPicker, { target: { value: 1 } })
-  expect(episodePicker.options[1].text).toBe('1 · The One Where Monica Gets a Roommate')
-  fireEvent.change(episodePicker, { target: { value: 1 } })
+  expect(episodePicker.options[0].text).toBe('Ep. 1 · The One Where Monica Gets a Roommate')
   fireEvent.change(seasonPicker, { target: { value: 10 } })
-  expect(episodePicker.value).toBe('0')
-  expect(episodePicker.options.length).toBe(19)
+  expect(episodePicker.options.length).toBe(18)
+  // A wrong guess, then a duplicate of it is refused with a message.
+  const wrong = scene.season === 1 ? 2 : 1
+  fireEvent.change(seasonPicker, { target: { value: wrong } })
+  fireEvent.change(episodePicker, { target: { value: 1 } })
+  fireEvent.click(screen.getByRole('button', { name: /Lock in guess \(1/ }))
+  expect(screen.getByText('Guess 2 of 3 · 6 lines')).toBeTruthy()
+  fireEvent.change(seasonPicker, { target: { value: wrong } })
+  fireEvent.change(episodePicker, { target: { value: 1 } })
+  fireEvent.click(screen.getByRole('button', { name: /Lock in guess \(2/ }))
+  expect(screen.getByText(/already guessed that one/)).toBeTruthy()
   fireEvent.change(seasonPicker, { target: { value: scene.season } })
-  fireEvent.change(screen.getByLabelText('Episode'), { target: { value: scene.episode } })
-  fireEvent.click(screen.getByText('Guess episode'))
-  expect(screen.getByText(scene.title)).toBeTruthy()
-  fireEvent.change(screen.getByLabelText('Speaker'), { target: { value: answer } })
-  fireEvent.click(screen.getByText('Guess speaker'))
-  expect(read(book, date).guesses[0].lines).toBe(6)
+  fireEvent.change(episodePicker, { target: { value: scene.episode } })
+  fireEvent.click(screen.getByRole('button', { name: /Lock in guess \(2/ }))
+  expect(screen.getByText('Episode solved in 2/3!')).toBeTruthy()
+  const speakerInput = screen.getByRole('combobox', { name: 'Speaker' })
+  fireEvent.change(speakerInput, { target: { value: 'Nobody Real At All' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Guess the speaker' }))
+  expect(screen.getByText(/isn’t in the cast list/)).toBeTruthy()
+  fireEvent.change(speakerInput, { target: { value: answer.toLowerCase() } })
+  fireEvent.click(screen.getByRole('button', { name: 'Guess the speaker' }))
+  expect(read(book, date).guesses.map((g) => g.lines)).toEqual([6, 6])
   cleanup()
   render(<App />)
-  await screen.findByText('The reveal')
-  expect(screen.getByText(/Speaker correct/)).toBeTruthy()
-  expect(screen.getByText(/First aired/).textContent).toContain(scene.airdate)
+  await screen.findByText(/Speaker correct!/)
+  expect(screen.getByText(new RegExp('Season ' + scene.season + ', Episode ' + scene.episode))).toBeTruthy()
+  expect(screen.getByRole('link', { name: /^TVmaze/ }).getAttribute('href')).toBe(scene.url)
+  expect(screen.getAllByText(answer).length).toBeGreaterThan(0)
+  expect(screen.getByText(/Current episode streak/).parentElement?.textContent).toContain('Ep 1')
 })
 it('allows a speaker streak after three misses and rejects duplicate guesses', () => {
   const guesses = [1, 2, 3].map((episode) => ({
@@ -97,4 +109,22 @@ it('allows a speaker streak after three misses and rejects duplicate guesses', (
   guesses[1] = guesses[0]
   save()
   expect(read(book, date).guesses).toEqual([])
+})
+
+it('jumps to an archive date only when the player confirms it', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => ({ ok: true, json: async () => JSON.parse(readFileSync('public' + url, 'utf8')) })),
+  )
+  render(<App />)
+  await screen.findByText('Name That Episode')
+  fireEvent.click(screen.getByRole('button', { name: 'Archive' }))
+  const input = screen.getByLabelText('Jump to date')
+  fireEvent.change(input, { target: { value: '2026-01-02' } })
+  // Editing the field alone must not navigate or close the dialog.
+  expect(screen.getByRole('button', { name: 'Go' })).toBeTruthy()
+  expect(screen.getAllByText(/Script #\d{3}/)[0].textContent).not.toContain('#002')
+  fireEvent.click(screen.getByRole('button', { name: 'Go' }))
+  expect(await screen.findByText(/Script #002/)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Go' })).toBeNull()
 })
