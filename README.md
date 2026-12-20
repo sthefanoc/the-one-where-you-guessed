@@ -14,7 +14,7 @@ The look is a Central Perk take on a shooting script: purple door, yellow peepho
 
 ## Rebuild the quote data
 
-Place the ten Emory season files named `friends_season_01.json` through `friends_season_10.json` in `data/raw/`. Run `pnpm data:prepare` and `pnpm test`. Commit the generated schedule and seasons together. Changing the schedule creates a new save namespace. See [the development article](docs/friends-transcripts.md).
+Place the ten Emory season files named `friends_season_01.json` through `friends_season_10.json` in `data/raw/`. Run `pnpm data:prepare` and `pnpm test`. Commit the generated schedule and seasons together. Changing the schedule creates a new save namespace. See [the development article](docs/friends-transcripts.md) and [the redesign article](docs/central-perk-redesign.md).
 
 Dialogue comes from the supplied [Emory Character Mining corpus](https://github.com/emorynlp/character-mining). See its [notice](public/data/NOTICE.txt) and [license](public/data/LICENSE.txt). The game filters, normalizes and reorganizes the transcripts. [TVmaze](https://www.tvmaze.com/shows/431/friends/episodes) provides episode titles, air dates and links in `src/data/guide.json` under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 
